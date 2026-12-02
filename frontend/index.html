@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CareerOS ATS Analyzer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Martian+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="nav"><div class="wrap nav-in">
+ <a class="mark" href="#top" aria-label="CareerOS, back to top"><span>Career</span><b>OS</b></a>
+ <nav class="links" aria-label="Sections">
+  <a class="lab" data-rev style="--d:40ms" href="#analyze">Analyzer</a>
+  <a class="lab" data-rev style="--d:100ms" href="#platforms">Platforms</a>
+  <a class="lab" data-rev style="--d:220ms" href="#toolkit">Toolkit</a>
+  <a class="lab" data-rev style="--d:280ms" href="#faq">FAQ</a>
+ </nav>
+ <a class="btn" data-rev style="--d:340ms" href="#analyze">Start analysis</a>
+</div></header>
+
+<main>
+<!-- 1 hero -->
+<section class="stage" id="top" style="--h:280svh" data-stage="hero" aria-label="CareerOS"><div class="pin hero-pin dark">
+ <canvas id="cHero" aria-hidden="true"></canvas>
+ <div class="hero-c">
+  <div class="lockup"><h1 class="poster">
+   <span class="l1 disp" data-split style="--chars:16">The ATS analyzer</span>
+   <span class="l2 disp" data-split style="--chars:8">CareerOS</span>
+  </h1></div>
+  <div class="hero-copy">
+   <p class="hero-lede" data-split>We turn your resume into something the machine can read. A match score for those who dare to be found.</p>
+   <a class="btn on-dark" id="heroCta" data-rev style="--d:420ms" href="#analyze">Check my resume against a job</a>
+   <p class="hero-note" data-rev style="--d:520ms">No signup needed. Your resume stays in your browser.</p>
+  </div>
+ </div>
+ <div class="hero-meta lab">
+  <span data-rev style="--d:300ms">Bengaluru, IN</span>
+  <span data-rev style="--d:380ms" id="clk">--:--</span>
+  <span data-rev style="--d:460ms">Match score 0 to 100</span>
+  <span data-rev style="--d:540ms">Scroll to read</span>
+ </div>
+</div></section>
+
+<!-- 2 premise -->
+<section class="stage" id="premise" style="--h:260svh" data-stage="manifesto" aria-label="Premise"><div class="pin man-pin"><div class="wrap man-in">
+ <p class="lab" data-rev>The premise</p>
+ <div class="m-stack" id="mStack">
+  <p class="m-base disp" id="mBase" data-split>We read the negative space between your resume and the job.</p>
+  <p class="m-top disp" id="mTop" aria-hidden="true"></p>
+ </div>
+ <p class="m-lede" data-split>Elegance is refusal. We remove the noise so your skills resonate with absolute clarity.</p>
+</div></div></section>
+
+<!-- analyzer -->
+<section class="band" id="analyze"><div class="wrap">
+ <header class="band-h"><p class="lab" data-rev>The analyzer</p><h2 class="disp h-xl" data-split>Define your match score</h2></header>
+ <div class="tool">
+  <div class="panel" data-rev style="--d:80ms">
+   <div class="plab lab"><span>Your resume</span><span class="acts"><button class="linkbtn" id="upload" type="button">Upload</button></span></div>
+   <input type="file" id="file" accept=".pdf, image/*, .ppt, .pptx, .doc, .docx" hidden><p id="fstat"></p>
+   <textarea id="resume" aria-label="Your resume" placeholder="Paste your resume, or upload a file…"></textarea>
+  </div>
+  <div class="panel" data-rev style="--d:160ms">
+   <div class="plab lab"><span>Job description</span><span class="acts"><button class="linkbtn" id="uploadImg" type="button">Upload screenshot</button></span></div>
+   <input type="file" id="img" accept="image/*" hidden><p id="jstat"></p>
+   <textarea id="job" aria-label="Job description" placeholder="Paste the job description, or upload a screenshot…"></textarea>
+  </div>
+  <div class="plat" id="plat" data-rev style="--d:200ms"><p class="eb" style="margin:0">Target ATS platform (optional)</p>
+   <div class="row"><button class="on" type="button">General guidance</button><button type="button">Workday</button><button type="button">Taleo</button><button type="button">iCIMS</button><button type="button">Greenhouse</button><button type="button">Lever</button><button type="button">SuccessFactors</button></div></div>
+  <button class="btn go" id="go" data-rev style="--d:260ms" disabled>Analyze match</button>
+ </div>
+ <div class="loader" id="loader"><div class="scan"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div><p class="lab">Analyzing match…</p></div>
+ <div id="analyzeError" style="display:none;max-width:1180px;margin-top:24px;padding:20px 24px;border:1.5px solid var(--red-deep);background:var(--paper);color:var(--red-deep);font:400 12px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase" role="alert"></div>
+ <div id="result">
+  <div><p class="eb">ATS match score</p><div class="score"><span id="num">0</span> <small>/100</small></div></div>
+  <div><div class="bar"><div id="fill"></div></div><p id="summary"></p>
+   <p id="ptip"></p><p class="eb">Actionable feedback</p><ul id="fb"></ul><p class="eb">Matched</p><div class="chips" id="matched"></div><p class="eb">Missing</p><div class="chips" id="missing"></div></div>
+   <div id="ragSection" style="grid-column:1/-1;border-top:1.5px solid var(--ink);padding-top:24px;margin-top:10px">
+    <p class="eb" style="color:var(--red-deep);margin-bottom:14px">Grounded advice</p>
+    <div id="ragStatus" class="lab" style="color:var(--muted);margin-bottom:12px;display:none">Generating grounded advice…</div>
+    <div id="ragAdviceItems" style="display:flex;flex-direction:column;gap:18px"></div>
+    <details id="ragSources" style="margin-top:22px;border-top:1px dashed var(--hair);padding-top:14px" hidden>
+     <summary class="eb" style="margin:0;cursor:pointer;list-style:none">
+      Why this advice?
+     </summary>
+     <div id="ragSourceList" style="margin-top:12px;display:flex;flex-direction:column;gap:10px"></div>
+    </details>
+   </div>
+  <div class="fbk" id="fbk">
+   <div class="row"><span class="q">Was this useful?</span><button class="rate" type="button" data-v="Yes">Yes</button><button class="rate" type="button" data-v="Somewhat">Somewhat</button><button class="rate" type="button" data-v="No">No</button></div>
+   <div id="fbMore" hidden><label class="eb" for="fbText">What would make it more useful? (optional)</label><textarea id="fbText" maxlength="600" placeholder="Tell us what was missing or confusing. Do not paste your resume."></textarea><div class="row" style="margin-top:10px"><button class="btn" id="fbSend" type="button">Send comment</button></div></div>
+   <p class="lab thanks" id="fbThanks" role="status" hidden></p>
+  </div>
+ </div>
+</div></section>
+
+<!-- 3 platform rail -->
+<section class="stage" id="platforms" style="--h:340svh" data-stage="rail" aria-label="ATS platforms"><div class="pin rail-pin">
+ <div class="rail-h wrap"><h2 class="disp" data-split>Six systems. One resume.</h2><p class="lab" data-rev>Scroll to walk the row. Tap a card to target that platform.</p></div>
+ <div class="rail-track" id="railTrack"></div>
+ <div class="meter" aria-hidden="true"><i></i></div>
+</div></section>
+
+
+<!-- features -->
+<section class="band" id="works"><div class="wrap">
+ <header class="band-h"><p class="lab" data-rev>What you get</p><h2 class="disp h-lg" data-split>Know exactly where you stand</h2></header>
+ <div class="feat">
+  <a class="k k-a" href="#analyze" data-rev><div class="top lab"><span>Feature</span><span>0 to 100</span></div>
+   <div><h3 class="disp">Instant score</h3><p>Paste, upload, analyze. One honest number from zero to one hundred.</p></div>
+   <div class="foot lab"><span>Keyword match</span><span class="red">Try it</span></div></a>
+  <a class="k k-b" href="#analyze" data-rev style="--d:150ms"><div class="top lab"><span>Feature</span><span>Matched / missing</span></div>
+   <div><h3 class="disp">Keyword gaps</h3><p>See what's missing, then close the gap before a recruiter ever looks.</p></div>
+   <div class="foot lab"><span>Where to add each</span><span class="red">Try it</span></div></a>
+ </div>
+</div></section>
+
+<!-- 5 season band -->
+<section class="stage" id="season" style="--h:300svh" data-stage="season" aria-label="The full search"><div class="pin season-pin">
+ <canvas id="cSeason" aria-hidden="true"></canvas>
+ <div class="wrap s-in">
+  <h2 class="disp" data-split>Everything for the full search</h2>
+  <div class="chapters" id="chapters">
+   <div class="chap cur"><span class="lab" data-rev>Before you apply</span><h3 class="disp" data-rev style="--d:60ms">Prepare</h3><p data-rev style="--d:120ms">AI Optimizer, LinkedIn Optimizer and Resume Builder shape what you send.</p><button class="linkbtn" type="button" data-t="opt">Open the tools</button></div>
+   <div class="chap"><span class="lab" data-rev style="--d:80ms">While you apply</span><h3 class="disp" data-rev style="--d:140ms">Apply</h3><p data-rev style="--d:200ms">A Cover Letter builder and a Library of resume and letter formats to copy.</p><button class="linkbtn" type="button" data-t="cover">Open the tools</button></div>
+   <div class="chap"><span class="lab" data-rev style="--d:160ms">After you apply</span><h3 class="disp" data-rev style="--d:220ms">Track</h3><p data-rev style="--d:280ms">Job Tracker keeps every application and its status on this device.</p><button class="linkbtn" type="button" data-t="track">Open the tools</button></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- toolkit -->
+<section class="band" id="toolkit"><div class="wrap">
+ <header class="band-h"><p class="lab" data-rev>The toolkit</p><h2 class="disp h-lg" data-split>Work the next application</h2></header>
+ <div class="tk" data-rev>
+  <div class="tabs" id="tabs"><button class="on" type="button" data-t="opt">AI Optimizer</button><button type="button" data-t="li">LinkedIn Optimizer</button><button type="button" data-t="build">Resume Builder</button><button type="button" data-t="cover">Cover Letter</button><button type="button" data-t="track">Job Tracker</button><button type="button" data-t="lib">Library</button></div>
+  <div class="pane on" id="p-opt"><div><p class="d">Rewrites your summary around the keywords the job wants. Run the analyzer first.</p><button class="b" id="doOpt" type="button">Generate suggestions</button></div><div class="out" id="oOpt">Your suggestions appear here.</div></div>
+  <div class="pane" id="p-li"><div><p class="d">Turn your matched keywords into a headline and About blurb.</p><input class="in" id="liRole" aria-label="Your current role" placeholder="Your current role"><button class="b" id="doLi" type="button">Optimize profile</button></div><div class="out" id="oLi">Your LinkedIn copy appears here.</div></div>
+  <div class="pane" id="p-build"><div><input class="in" id="bName" aria-label="Full name" placeholder="Full name"><input class="in" id="bRole" aria-label="Target role" placeholder="Target role"><input class="in" id="bSk" aria-label="Skills" placeholder="Skills, comma separated"><input class="in" id="bEx" aria-label="Top achievement" placeholder="Top achievement (with a number)"></div><div class="out" id="oBuild"></div></div>
+  <div class="pane" id="p-cover"><div><input class="in" id="cName" aria-label="Your name" placeholder="Your name"><input class="in" id="cCo" aria-label="Company" placeholder="Company"><input class="in" id="cRole" aria-label="Role" placeholder="Role"><input class="in" id="cStr" aria-label="One strength or win" placeholder="One strength or win to mention"></div><div class="out" id="oCover"></div></div>
+  <div class="pane" id="p-track"><div><input class="in" id="tCo" aria-label="Company" placeholder="Company"><input class="in" id="tRole" aria-label="Role" placeholder="Role"><button class="b" id="tAdd" type="button">Add application</button></div><div id="tList"></div></div>
+  <div class="pane one" id="p-lib"><div id="resList"></div></div>
+ </div>
+</div></section>
+
+<!-- table -->
+<section class="band" id="included"><div class="wrap">
+ <header class="band-h"><p class="lab" data-rev>What is included</p><h2 class="disp h-lg" data-split>Every tool on one ruled page</h2></header>
+ <div class="tbl" role="table" aria-label="Tools and their status">
+  <div class="tr-row hd lab" role="row"><span role="columnheader">Tool</span><span class="c" role="columnheader">What it does</span><span class="s" role="columnheader">Status</span></div>
+ </div>
+</div></section>
+
+<!-- faq -->
+<section class="band" id="faq"><div class="wrap">
+ <header class="band-h"><p class="lab" data-rev>Questions</p><h2 class="disp h-lg" data-split>Before you paste anything</h2></header>
+ <div class="faq">
+  <details data-rev><summary>What is an ATS?</summary><p>An applicant tracking system collects, parses and ranks resumes before a recruiter reads them. CareerOS shows how a resume looks to that parser and how well it matches a job description.</p></details>
+  <details data-rev style="--d:60ms"><summary>How is the score worked out?</summary><p>The analyzer collects the keywords in the job description, checks which of them appear in your resume, and turns the share that match into a score from 0 to 100. It is a keyword match, not a promise of how a specific employer's system will rank you.</p></details>
+  <details data-rev style="--d:120ms"><summary>Does my resume leave my browser?</summary><p>This page has no backend. Scoring and the toolkit run in your browser, and your tracked applications are saved on this device only. PDF reading and screenshot scanning use open libraries loaded in the page.</p></details>
+  <details data-rev style="--d:180ms"><summary>Which files can I upload?</summary><p>PDFs with selectable text and screenshots work now. Word and PowerPoint files are accepted, but text extraction for them arrives once a backend is connected, so paste the text for now.</p></details>
+  <details data-rev style="--d:240ms"><summary>Which ATS platforms are covered?</summary><p>Workday, Taleo, iCIMS, Greenhouse, Lever and SuccessFactors. Pick one for a platform-specific formatting tip, or leave it on General guidance if you do not know which system the employer uses.</p></details>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="f-top">
+  <div class="f-wm" data-split>Career<b>OS</b></div>
+  <div class="f-links lab">
+   <a data-rev href="#analyze">Analyzer</a><a data-rev style="--d:60ms" href="#works">Features</a><a data-rev style="--d:120ms" href="#toolkit">Toolkit</a><a data-rev style="--d:180ms" href="#top">Back to top</a>
+  </div>
+ </div>
+ <p class="f-note lab" data-rev>© 2026 CareerOS. Web preview, local keyword demo.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

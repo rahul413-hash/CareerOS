@@ -1,0 +1,83 @@
+[
+  {
+    "chunk_id": "CHUNK-FORMAT-LAYOUT-01",
+    "category": "formatting",
+    "target_ats": "General",
+    "title": "Machine-Readable Layout Structure",
+    "content": "Use a simple, single-column, machine-readable layout. Complex multi-column templates can disrupt parsing order and cause sections to be merged or misread by automated resume processors.",
+    "tags": "layout, columns, single column, formatting, parser, structure"
+  },
+  {
+    "chunk_id": "CHUNK-FORMAT-HEADINGS-02",
+    "category": "formatting",
+    "target_ats": "General",
+    "title": "Standard Section Headings",
+    "content": "Use clear, conventional section headings such as 'Work Experience', 'Education', 'Skills', and 'Summary'. Creative or unusual titles like 'Where I Have Been' or 'Core Competencies & Wizardry' can prevent the parser from categorizing information correctly.",
+    "tags": "headings, sections, experience, education, skills, summary"
+  },
+  {
+    "chunk_id": "CHUNK-FORMAT-FONTS-03",
+    "category": "formatting",
+    "target_ats": "General",
+    "title": "Readable Typography and Plain Text Compatibility",
+    "content": "Stick to standard, widely supported system fonts such as Arial, Calibri, Helvetica, or Times New Roman. Avoid custom symbol fonts, non-standard bullet characters, and unusual ligatures that may decode as garbled text during plain-text extraction.",
+    "tags": "fonts, typography, plain text, characters, symbols, encoding"
+  },
+  {
+    "chunk_id": "CHUNK-FORMAT-ELEMENTS-04",
+    "category": "formatting",
+    "target_ats": "General",
+    "title": "Avoiding Unparseable Visual Elements",
+    "content": "Avoid complex tables, text boxes, graphics, and icons where possible. Many resume parsing systems bypass or misalign content placed inside header/footer bands, floating shapes, or nested table cells.",
+    "tags": "tables, text boxes, graphics, icons, images, headers, footers"
+  },
+  {
+    "chunk_id": "CHUNK-ALIGN-HONESTY-05",
+    "category": "keyword_alignment",
+    "target_ats": "General",
+    "title": "Honest Keyword Alignment",
+    "content": "Align your resume with the job description by highlighting genuine matching skills and technologies you have actually worked with. Do not insert keywords for skills or tools you cannot defend during a technical screen or interview.",
+    "tags": "keywords, alignment, honesty, truthfulness, skills, match"
+  },
+  {
+    "chunk_id": "CHUNK-BULLET-ACTION-06",
+    "category": "bullet_impact",
+    "target_ats": "General",
+    "title": "Active Voice and Strong Action Verbs",
+    "content": "Start bullet points with strong, past-tense action verbs such as 'Engineered', 'Architected', 'Implemented', 'Reduced', or 'Orchestrated'. Avoid passive framing like 'Responsible for' or 'Helped with'.",
+    "tags": "action verbs, bullets, voice, leadership, impact, experience"
+  },
+  {
+    "chunk_id": "CHUNK-BULLET-METRICS-07",
+    "category": "bullet_impact",
+    "target_ats": "General",
+    "title": "Quantifying Impact and Outcomes",
+    "content": "Whenever possible, quantify accomplishments with tangible metrics such as latency reduction, revenue increase, time saved, or team scale (e.g., 'accelerated build pipeline by 40%' or 'supported 10k daily active users'). Measurable results provide concrete evidence of proficiency.",
+    "tags": "metrics, quantification, numbers, percentages, impact, results, star"
+  },
+  {
+    "chunk_id": "CHUNK-ALIGN-TAILORING-08",
+    "category": "keyword_alignment",
+    "target_ats": "General",
+    "title": "Tailoring Without Fabrication",
+    "content": "When you identify missing keywords from a job posting, only add those for which you have verifiable experience. If a missing keyword represents a skill you lack, do not add it to your resume; instead, consider acquiring hands-on practice through a side project, open-source contribution, or targeted course.",
+    "tags": "tailoring, fabrication, missing keywords, experience, projects, ethics"
+  },
+  {
+    "chunk_id": "CHUNK-DOC-EXTRACTION-09",
+    "category": "document_hygiene",
+    "target_ats": "General",
+    "title": "PDF Text Extraction and Searchability",
+    "content": "Ensure that your PDF document contains an accessible text layer rather than flattened raster images. You can verify this by attempting to select and copy text in a standard PDF viewer. Documents submitted as pure images require OCR and often fail text parsing.",
+    "tags": "pdf, text extraction, scanned, image, ocr, searchability"
+  },
+  {
+    "chunk_id": "CHUNK-KEYWORD-ACRONYMS-10",
+    "category": "keyword_alignment",
+    "target_ats": "General",
+    "title": "Acronym and Expanded-Form Usage",
+    "content": "Use both common acronym and expanded forms where natural (e.g., 'Amazon Web Services (AWS)', 'Continuous Integration / Continuous Deployment (CI/CD)'). This ensures that whether an automated filter or human recruiter searches for the abbreviation or full title, the match is recognized.",
+    "tags": "acronyms, abbreviations, expanded forms, terminology, search"
+  }
+]
+
