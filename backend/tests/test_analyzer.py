@@ -56,11 +56,25 @@ class TestModularServices(unittest.TestCase):
         self.assertIn("ci/cd", keywords)
 
     def test_keyword_extractor_filters_stop_words(self):
-        text = "This is a team candidate looking for work with strong skills and ability."
+        text = (
+            "We need and want a strong team candidate looking for work "
+            "with experience, ability, and leadership."
+        )
         keywords = extract_keywords(text)
-        self.assertNotIn("this", keywords)
-        self.assertNotIn("with", keywords)
-        self.assertNotIn("candidate", keywords)
+        self.assertEqual(keywords, [])
+        for generic in ("need", "want", "looking", "experience", "strong", "ability", "team", "work", "this", "with", "candidate"):
+            self.assertNotIn(generic, keywords)
+
+    def test_keyword_extractor_multi_word_and_certifications(self):
+        text = "We need Python, CI/CD, REST API, C++, and AWS Certified Solutions Architect."
+        keywords = extract_keywords(text)
+        self.assertNotIn("need", keywords)
+        self.assertIn("python", keywords)
+        self.assertIn("ci/cd", keywords)
+        self.assertIn("rest api", keywords)
+        self.assertIn("c++", keywords)
+        self.assertIn("aws certified solutions architect", keywords)
+        self.assertNotIn("aws", keywords)
 
     def test_match_engine_compare_and_score(self):
         resume_kws = ["react", "typescript", "python"]
@@ -128,6 +142,8 @@ class TestAPIEndpoints(unittest.TestCase):
         self.assertIn("missing_keywords", data)
         self.assertIn("ats_feedback", data)
         self.assertEqual(data["ats_feedback"]["platform"], "Workday")
+        self.assertNotIn("need", data["matched_keywords"])
+        self.assertNotIn("need", data["missing_keywords"])
 
     def test_post_analyze_upload(self):
         pdf_bytes = create_in_memory_pdf("Python backend engineer with FastAPI, Docker, and PostgreSQL.")

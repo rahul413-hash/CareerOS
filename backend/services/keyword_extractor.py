@@ -15,14 +15,43 @@ import re
 
 from .text_cleaner import normalize_text, tokenize
 
-# Predefined industry skills, tech stacks, and concepts commonly evaluated by ATS
+# Predefined curated list of technical skills, tools, technologies, and certifications
 KNOWN_KEYWORDS: list[str] = [
-    "react", "typescript", "javascript", "next.js", "graphql", "rest", "rest api", "ci/cd",
-    "accessibility", "wcag", "jest", "testing", "performance", "mentoring",
-    "node", "nodejs", "docker", "aws", "azure", "gcp", "agile", "scrum", "git",
-    "design systems", "python", "sql", "nosql", "leadership", "kubernetes",
-    "tailwind", "fastapi", "django", "flask", "postgresql", "mongodb", "redis",
-    "cloud", "microservices", "api", "architecture", "devops", "linux", "html5", "css3",
+    # Frontend & Web
+    "react", "react.js", "typescript", "javascript", "next.js", "vue", "vue.js", "nuxt.js",
+    "angular", "svelte", "graphql", "rest api", "restful api", "rest", "websocket", "ci/cd",
+    "accessibility", "wcag", "jest", "testing", "unit testing", "integration testing",
+    "performance", "tailwind", "tailwindcss", "bootstrap", "redux", "webpack", "vite",
+    "design systems", "html5", "html", "css3", "css", "sass", "scss",
+    "figma", "adobe xd", "photoshop", "illustrator",
+    # Backend & Languages
+    "node.js", "nodejs", "node", "express.js", "express", "nestjs",
+    "python", "fastapi", "django", "flask", "java", "spring boot", "spring",
+    "c++", "c#", "asp.net", ".net", "go", "golang", "rust", "ruby", "ruby on rails",
+    "php", "laravel", "swift", "kotlin", "scala", "bash", "shell", "powershell",
+    "microservices", "grpc", "api", "architecture",
+    # Databases & Data / ML
+    "postgresql", "postgres", "mysql", "sqlite", "mongodb", "redis", "elasticsearch",
+    "dynamodb", "cassandra", "snowflake", "bigquery", "redshift", "sql", "nosql",
+    "kafka", "rabbitmq", "spark", "pyspark", "airflow", "dbt", "etl",
+    "pandas", "numpy", "scikit-learn", "pytorch", "tensorflow", "keras",
+    "hugging face", "transformers", "langchain", "llm", "rag",
+    "machine learning", "deep learning", "nlp", "computer vision",
+    "data science", "data engineering", "power bi", "tableau", "excel",
+    # Cloud, DevOps & Infrastructure
+    "docker", "kubernetes", "k8s", "aws", "amazon web services", "azure", "gcp", "google cloud",
+    "terraform", "ansible", "jenkins", "github actions", "gitlab ci",
+    "cloud", "serverless", "lambda", "cloudformation", "helm",
+    "prometheus", "grafana", "datadog", "devops", "sre", "linux", "unix", "nginx", "apache",
+    # Version Control, Testing & Methodologies
+    "git", "github", "gitlab", "bitbucket", "pytest", "junit", "cypress", "playwright",
+    "selenium", "tdd", "agile", "scrum", "jira",
+    # Security
+    "oauth2", "oauth", "jwt", "sso", "rbac", "ssl", "tls", "cybersecurity", "owasp",
+    # Certifications
+    "aws certified solutions architect", "aws certified developer", "aws certified",
+    "azure fundamentals", "google cloud certified", "cka", "ckad",
+    "pmp", "cissp", "comptia security+", "comptia network+", "scrum master", "csm", "itil",
 ]
 
 ROLE_OR_TITLE_TERMS: set[str] = {
@@ -65,6 +94,7 @@ STOP_WORDS: set[str] = {
     "you", "your", "yours", "yourself", "yourselves", "will", "shall", "years", "experience",
     "looking", "role", "candidate", "responsibilities", "requirements", "skills", "ability",
     "strong", "work", "team", "working", "knowledge", "plus", "must", "well", "including",
+    "need", "want", "require", "required", "preferred", "seeking", "proficient",
 }
 
 
@@ -141,38 +171,38 @@ def extract_role_titles(text: str) -> list[str]:
 
 def extract_keywords(text: str, custom_keywords: list[str] | None = None) -> list[str]:
     """
-    Extract technical and domain keywords from text without calling external AI APIs.
-    Filters out generic job-title tokens so they are not treated as missing skill keywords.
+    Extract technical skills, tools, technologies, and certifications from text
+    using the curated catalog (plus multi-word phrases like 'ci/cd') without
+    calling external AI APIs. Generic prose words are never returned.
     """
     if not text or not text.strip():
         return []
 
     norm_text = normalize_text(text)
-    extracted: list[str] = []
-    seen: set[str] = set()
-
     catalog = custom_keywords if custom_keywords is not None else KNOWN_KEYWORDS
 
-    # 1. Search for known multi-word & single-word technical terms
-    for term in catalog:
-        pattern = r"(?:\b|_)" + re.escape(term) + r"(?:\b|_)"
-        if re.search(pattern, norm_text) and term not in seen:
-            seen.add(term)
-            extracted.append(term)
+    # Match longest terms first so shorter substrings inside a matched phrase
+    # (e.g. 'aws' inside 'aws certified', or 'rest'/'api' inside 'rest api')
+    # are not double-counted, then return matches in catalog order.
+    indexed_terms = sorted(enumerate(catalog), key=lambda item: len(item[1]), reverse=True)
+    masked_text = norm_text
+    matched_indices: set[int] = set()
+    seen: set[str] = set()
 
-    # 2. Extract salient words/tokens not already captured
-    tokens = tokenize(norm_text)
-    for tok in tokens:
-        if (
-            len(tok) > 3
-            and not tok.isnumeric()
-            and tok not in STOP_WORDS
-            and tok not in seen
-        ):
-            # Do NOT treat generic job-title words as technical skills
-            if classify_term(tok) == "role_or_title":
-                continue
-            seen.add(tok)
-            extracted.append(tok)
+    for idx, term in indexed_terms:
+        term_norm = term.lower().strip()
+        if not term_norm or term_norm in seen:
+            continue
+        pattern = r"(?<![a-z0-9_])" + re.escape(term_norm) + r"(?![a-z0-9_])"
+        matches = list(re.finditer(pattern, masked_text))
+        if matches:
+            seen.add(term_norm)
+            matched_indices.add(idx)
+            # Mask matched spans so shorter sub-terms do not re-match the same tokens
+            chars = list(masked_text)
+            for m in matches:
+                for pos in range(m.start(), m.end()):
+                    chars[pos] = " "
+            masked_text = "".join(chars)
 
-    return extracted
+    return [catalog[idx] for idx in range(len(catalog)) if idx in matched_indices]
