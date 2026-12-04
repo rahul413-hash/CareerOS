@@ -1,5 +1,7 @@
 (function(){
- var API_BASE_URL = 'http://127.0.0.1:8000';
+ var API_BASE_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  ? 'http://127.0.0.1:8000'
+  : 'https://careeros-jlrp.onrender.com';
  var $=function(i){return document.getElementById(i)},resume=$("resume"),job=$("job"),go=$("go");
  var reduce=false;try{reduce=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
  var NL='\n';

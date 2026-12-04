@@ -43,30 +43,25 @@ app = FastAPI(
 )
 
 # =====================================================================
-# CORS Configuration for Local Frontend Development
+# CORS Configuration
 # =====================================================================
-allowed_origins_env = os.getenv("ALLOWED_ORIGINS")
-if allowed_origins_env:
-    origins = [o.strip() for o in allowed_origins_env.split(",") if o.strip()]
-else:
-    origins = [
-        "http://localhost:3000",
-        "http://localhost:5173",
-        "http://localhost:8000",
-        "http://localhost:8080",
-        "http://localhost:5500",
-        "http://127.0.0.1:3000",
-        "http://127.0.0.1:5173",
-        "http://127.0.0.1:8000",
-        "http://127.0.0.1:8080",
-        "http://127.0.0.1:5500",
-        "null",  # Supports opening static HTML files directly via file://
-    ]
+DEFAULT_ALLOWED_ORIGINS = [
+    "http://localhost:8000",
+    "http://localhost:5500",
+    "http://127.0.0.1:8000",
+    "http://127.0.0.1:5500",
+]
+
+allowed_origins_env = os.getenv("ALLOWED_ORIGINS", "")
+origins = [
+    origin.strip()
+    for origin in allowed_origins_env.split(",")
+    if origin.strip() and origin.strip() != "*"
+] or DEFAULT_ALLOWED_ORIGINS
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
-    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
