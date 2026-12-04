@@ -1,4 +1,5 @@
 (function(){
+ var API_BASE_URL = 'http://127.0.0.1:8000';
  var $=function(i){return document.getElementById(i)},resume=$("resume"),job=$("job"),go=$("go");
  var reduce=false;try{reduce=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
  var NL='\n';
@@ -144,7 +145,6 @@
   var s=w.length?Math.min(Math.round(m.length/w.length*82+10),96):20;
   return{score:s,matched:m,missing:x,summary:s>=75?"Strong alignment with the role. Tighten a few missing keywords to clear stricter filters.":s>=50?"Solid base, but several required keywords are absent. Add them where they honestly apply.":"Low keyword overlap. Tailor your resume to the posting’s language before applying."}}
  function chips(el,l,c){el.innerHTML="";l.forEach(function(k,i){var s=document.createElement("span");s.className="chip "+c;s.textContent=k;s.style.animationDelay=(.6+i*.06)+"s";el.appendChild(s)});if(!l.length)el.innerHTML='<span class="chip '+c+'">none</span>'}
- var BACKEND_URL = 'http://127.0.0.1:8000';
  var errEl = $('analyzeError');
  function clearError(){ if(errEl){ errEl.style.display='none'; errEl.textContent=''; } }
  function showError(msg){ if(errEl){ errEl.textContent=msg; errEl.style.display='block'; errEl.scrollIntoView({behavior:'smooth',block:'center'}); } }
@@ -170,7 +170,7 @@
 
   var targetAts = (PLAT === GEN ? "General" : PLAT);
 
-  fetch(BACKEND_URL + "/api/analyze", {
+  fetch(API_BASE_URL + "/api/analyze", {
    method: "POST",
    headers: { "Content-Type": "application/json" },
    body: JSON.stringify({
@@ -250,7 +250,7 @@
    console.error("CareerOS analyze error:", err);
    var msg = (err && err.message) ? err.message : "Network error";
    if(msg.indexOf("Failed to fetch") > -1 || msg.indexOf("NetworkError") > -1 || msg.indexOf("Load failed") > -1){
-    msg = "Could not connect to FastAPI backend at " + BACKEND_URL + ". Please ensure the backend server is running.";
+    msg = "Backend is not running at " + API_BASE_URL + ". Please ensure the FastAPI server is running.";
    }
    showError(msg);
   });
@@ -270,7 +270,7 @@
   var ragStatus = $("ragStatus"), ragItems = $("ragAdviceItems"), ragSources = $("ragSources"), ragSourceList = $("ragSourceList");
   if(!ragStatus) return;
 
-  fetch(BACKEND_URL + "/api/rag/advise", {
+  fetch(API_BASE_URL + "/api/rag/advise", {
    method: "POST",
    headers: { "Content-Type": "application/json" },
    body: JSON.stringify({
@@ -393,7 +393,7 @@
  }
 
  /* ---------- feedback ---------- */
- var FEEDBACK_URL=BACKEND_URL+'/api/feedback'; /* connected to FastAPI backend */
+ var FEEDBACK_URL=API_BASE_URL+'/api/feedback'; /* connected to FastAPI backend */
  var fbRec=null,fbBtns=document.querySelectorAll('#fbk .rate'),fbMore=$('fbMore'),fbThanks=$('fbThanks');
  function fbSave(){try{var all=JSON.parse(localStorage.getItem('cos_feedback')||'[]');var i=all.findIndex(function(x){return x.id===fbRec.id});if(i<0)all.push(fbRec);else all[i]=fbRec;localStorage.setItem('cos_feedback',JSON.stringify(all))}catch(e){}
   if(FEEDBACK_URL){try{fetch(FEEDBACK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(fbRec)}).catch(function(){})}catch(e){}}}
